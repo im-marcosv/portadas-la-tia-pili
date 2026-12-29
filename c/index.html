@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Tía Pili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Amarante&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-mundo="pili">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- luna finita: creciente muy delgado, dibujo propio -->
+  <symbol id="finita" viewBox="0 0 100 100"><path d="M58 6C28 10 8 30 8 52s22 42 52 42c12 0 22-3 30-9-8 2-14 3-20 2C45 85 28 70 27 50 26 29 40 13 58 6Z"/></symbol>
+</svg>
+
+<header class="cabecera">
+  <div class="pestanas" role="tablist" aria-label="Proyectos">
+    <button role="tab" id="tab-pili" aria-controls="pili" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pincel" d="M4.6 9.2c-.6 5.700 3.500 10.400 8.900 10.300 3.400-.1 6-1.900 7.200-4.400-2.200 1.700-4.800 2.400-7.400 1.900-4-.7-7.200-3.600-8.700-7.800Z"/></svg>
+      <span>La Tía Pili</span>
+    </button>
+    <button role="tab" id="tab-luna" aria-controls="luna" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pincel" d="M11.3 22c.2-5 .6-9.300 1.800-13.600l1.200.3c-1 4.400-1.400 8.500-1.400 13.300ZM12.600 12C9 12 6.3 9.600 5.6 6.200c3.800.1 6.400 2.200 7 5.800Zm.8-3.800c0-3.400 1.900-5.600 5.200-6.300.3 3.600-1.700 6-5.200 6.3Zm-.9 9.300c-3 .4-5.3-.8-6.5-3.400 3.1-.7 5.6.5 6.500 3.400Z"/></svg>
+      <span>Luna Finita<small>by La Tía Pili</small></span>
+    </button>
+  </div>
+  <button class="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span></button>
+  <nav id="menu" class="menu" aria-label="Menú">
+    <a href="#que-hago" data-ir="pili">Qué hago</a>
+    <a href="#productos" data-ir="luna">Los productos</a>
+    <!-- provisorio: la página de Pili todavía no existe -->
+    <a href="#" data-provisorio>Conocer a Pili</a>
+    <a href="#" data-provisorio>Agendar una consulta</a>
+  </nav>
+</header>
+
+<main>
+<div id="pili" class="mundo" role="tabpanel" aria-labelledby="tab-pili">
+  <section class="portada">
+    <div class="mantel">
+      <div class="puesto">
+        <figure class="retrato">
+          <img src="img/pili.jpg" width="750" height="945" alt="Pili sonriendo, con su mazo Lenormand en la mano y una blusa blanca con flores azules">
+        </figure>
+        <button class="carta" data-ir="luna" aria-label="Carta 32, la Luna: pasar a Luna Finita">
+          <svg viewBox="0 0 100 156" aria-hidden="true">
+            <rect width="100" height="156" rx="8" class="c-papel"/>
+            <rect x="6" y="6" width="88" height="144" rx="4" class="c-marco"/>
+            <text x="50" y="30" text-anchor="middle" class="c-num">32</text>
+            <use href="#finita" x="17" y="39" width="66" height="66" class="c-luna"/>
+            <g class="c-hoja"><path d="M50 138C40 134 30 134 18 124c14-2 26 2 32 14Zm0 0c10-4 20-4 32-14-14-2-26 2-32 14Z"/><path d="M49 140V118h2v22Z"/></g>
+            <g class="c-luna"><circle cx="50" cy="114" r="5"/><circle cx="42" cy="118" r="3"/><circle cx="58" cy="118" r="3"/></g>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="texto">
+      <h1>Te leo las cartas con sinceridad</h1>
+      <p class="bajada">Soy Pilar, La Tía Pili. Hago lecturas de cartas Lenormand por videollamada y trabajos espirituales a distancia, para Uruguay, Argentina y el resto del mundo.</p>
+      <!-- provisorio: la agenda (Cal.com) se conecta en desarrollo -->
+      <a class="boton" href="#" data-provisorio>Agendar una consulta</a>
+      <p class="nota">Elegís día y hora; después, el pago.</p>
+      <a class="enlace" href="#" data-provisorio>Conocer a Pili</a>
+    </div>
+  </section>
+
+  <section class="que-hago" id="que-hago" aria-labelledby="t-hago">
+    <div class="ancho">
+      <h2 id="t-hago">Qué hago</h2>
+      <ul>
+        <li>Lecturas de cartas Lenormand</li>
+        <li>Mediumnidad</li>
+        <li>Trabajos y rituales personalizados</li>
+        <li>Iluminaciones</li>
+        <li>Meditaciones guiadas</li>
+        <li>Reiki</li>
+      </ul>
+      <p class="aclaracion">Son prácticas complementarias: no sustituyen la atención médica, psicológica ni psiquiátrica.</p>
+    </div>
+    <div class="ribete" aria-hidden="true"></div>
+  </section>
+</div>
+
+<div id="luna" class="mundo" role="tabpanel" aria-labelledby="tab-luna" hidden>
+  <section class="portada">
+    <div class="mantel">
+      <div class="puesto">
+        <svg class="luna-grande" aria-hidden="true"><use href="#finita"/></svg>
+        <figure class="retrato">
+          <img src="img/munecas.jpg" width="748" height="520" alt="Cuatro muñecas quitapenas hechas a mano, con vestidos azul, verde, blanco y rosado, sobre una mesa de madera">
+        </figure>
+      </div>
+    </div>
+    <div class="texto">
+      <h1>Aguas, brumas y muñecas hechas a mano</h1>
+      <p class="bajada">De mi abuela Nilda aprendí a mirar la luna. Cuando aparecía finita en el cielo, se la saludaba tres veces y se pedían tres deseos.</p>
+      <a class="boton" href="#productos">Ver los productos</a>
+      <p class="nota">Venta y envíos solo dentro de Uruguay.</p>
+    </div>
+  </section>
+
+  <section class="productos" id="productos" aria-labelledby="t-prod">
+    <div class="ancho">
+      <h2 id="t-prod">Los productos</h2>
+      <figure class="foto-pulseras">
+        <img src="img/pulseras.jpg" width="955" height="900" loading="lazy" alt="Cinco pulseras de siete nudos: roja, violeta, rosada, amarilla y verde">
+      </figure>
+      <dl>
+        <div><dt>Agua Florida</dt><dd>$ 450 UYU</dd></div>
+        <div><dt>Brumas</dt><dd>$ 350 UYU</dd></div>
+        <div><dt>Aceites macerados</dt><dd>$ 450 UYU</dd></div>
+        <div><dt>Ungüentos</dt><dd>desde $ 250 UYU</dd></div>
+        <div><dt>Pulseras de siete nudos</dt><dd>$ 350 UYU</dd></div>
+        <div><dt>Muñecas quitapenas</dt><dd>desde $ 350 UYU</dd></div>
+      </dl>
+    </div>
+    <div class="ribete" aria-hidden="true"></div>
+  </section>
+</div>
+</main>
+
+<script src="portada.js"></script>
+</body>
+</html>
