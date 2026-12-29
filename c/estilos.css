@@ -134,43 +134,67 @@ h2{font:400 clamp(2.25rem,9vw,3.75rem)/1.05 var(--titular)}
   .texto{padding-top:32px}
 }
 
-/* ---------- escritorio: la mesa ocupa la derecha, el texto queda del lado del visitante ---------- */
+/* ---------- escritorio: la mesa ocupa la derecha, el texto queda del lado del visitante ----------
+   --u es 1px cada 100 de un diseño de 1440x900: crece con la pantalla sin pasarse del alto.
+   --margen es el único borde izquierdo de cabecera, portada y secciones. */
 @media (min-width:940px){
-  .cabecera{padding:0 max(24px,calc((100% - 1160px)/2))}
-  .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);min-height:clamp(600px,calc(100svh - var(--cab)),860px)}
-  .texto{order:-1;align-self:center;max-width:none;padding:48px 48px 56px max(32px,calc((100vw - 1160px)/2))}
-  .mantel{border-bottom:0;border-left:10px solid var(--acento);align-items:center;padding:48px;background-size:420px auto;background-position:30px -20px}
-  #luna .mantel{background-size:420px auto;border-left-color:var(--acento)}
-  .puesto{margin:0}
-  h1{font-size:clamp(3.75rem,6.4vw,6rem);line-height:1;letter-spacing:-.005em}
-  #luna h1{font-size:clamp(3.25rem,5.1vw,4.75rem)}
-  .bajada{margin-top:24px;font-size:1.3125rem;line-height:1.45;max-width:31rem}
-  .boton{width:max-content;margin-top:32px}
-  .nota{margin-top:12px}
-  .enlace{margin-top:16px}
-  #pili .puesto{--alto:clamp(440px,calc(100svh - 220px),600px);--ancho:calc((var(--alto) - 24px)*.794 + 24px)}
-  #pili .retrato{padding:12px;margin:0;transform:rotate(-2deg)}
-  .puesto{translate:-24px 0}
-  .carta{width:132px;right:-86px;bottom:-22px}
-  #luna .puesto{width:min(560px,100%);translate:0}
-  #luna .retrato{padding:12px}
-  .luna-grande{width:200px;height:200px;left:-44px;top:-120px}
+  :root{
+    --u:clamp(10px,min(1vw,1.7svh),32px);
+    --margen:max(32px,min((100vw - 1160px) / 2,max(140px,6.5vw)));
+    --cab:max(54px,calc(var(--u) * 4.2));
+    --asoma:clamp(32px,6svh,90px);
+    --dibujo:max(25px,calc(var(--u) * 1.8));
+  }
+  .cabecera{padding:0 var(--margen)}
+  /* el trazo de la luna (no su caja) cae sobre el margen */
+  .pestanas{margin-left:calc(-14px - var(--dibujo) * .175);gap:calc(var(--u) * .6)}
+  [role="tab"]{font-size:max(1.3125rem,calc(var(--u) * 1.5));gap:calc(var(--u) * .55)}
+  [role="tab"] svg{width:var(--dibujo);height:var(--dibujo)}
+  [role="tab"] small{font-size:max(.8125rem,calc(var(--u) * .92))}
+  [role="tab"]::after{height:max(6px,calc(var(--u) * .42))}
+  .menu-boton{width:max(48px,calc(var(--u) * 3.6));height:max(48px,calc(var(--u) * 3.6));justify-content:end;gap:max(8px,calc(var(--u) * .56))}
+  .menu-boton span{width:max(32px,calc(var(--u) * 2.3));height:max(6px,calc(var(--u) * .44))}
+  .menu{right:var(--margen)}
 
-  .ancho{padding:104px 32px 112px;display:grid;grid-template-columns:5fr 7fr;column-gap:72px;align-content:start}
-  .que-hago h2{grid-row:1}
-  .que-hago ul{grid-column:2;grid-row:1/span 3;margin:0;columns:1}
-  .que-hago li{font-size:2.375rem;padding:22px 0}
+  /* hasta 1440 mitad y mitad; más ancho, la tela llega al 58 % */
+  .portada{display:grid;grid-template-columns:min(49vw,max(706px,42vw)) minmax(0,1fr);min-height:max(560px,calc(100svh - var(--cab) - var(--asoma)))}
+  .texto{order:-1;align-self:center;max-width:none;padding:clamp(16px,4svh,48px) 40px clamp(16px,4svh,48px) var(--margen)}
+  h1{font-size:max(3.5rem,calc(var(--u) * 6.4));line-height:1;letter-spacing:-.005em}
+  #luna h1{font-size:max(3rem,calc(var(--u) * 5.1))}
+  .bajada{margin-top:calc(var(--u) * 1.67);font-size:max(1.1875rem,calc(var(--u) * 1.458));line-height:1.45;max-width:23.6em}
+  .boton{width:max-content;margin-top:calc(var(--u) * 2.2);min-height:max(52px,calc(var(--u) * 3.6));padding:.6em 1.5em;font-size:max(1.1875rem,calc(var(--u) * 1.32))}
+  .nota{margin-top:calc(var(--u) * .83);font-size:max(1.0625rem,calc(var(--u) * 1.18))}
+  .enlace{margin-top:calc(var(--u) * 1.1);font-size:max(1.125rem,calc(var(--u) * 1.25))}
+
+  .mantel{border-bottom:0;border-left:10px solid var(--acento);align-items:center;padding:clamp(24px,5svh,48px) 48px;background-size:calc(var(--u) * 29.2) auto;background-position:calc(var(--u) * 2) calc(var(--u) * -1.4)}
+  #luna .mantel{background-size:calc(var(--u) * 29.2) auto;border-left-color:var(--acento)}
+  .puesto{margin:0;translate:calc(var(--u) * -1.67) 0}
+  #pili .puesto{--alto:max(440px,min(calc(100svh - var(--cab) - var(--asoma) - 100px),calc(var(--u) * 41.7)));--ancho:calc((var(--alto) - 24px)*.794 + 24px)}
+  #pili .retrato{padding:12px;margin:0;transform:rotate(-2deg)}
+  .carta{width:max(116px,calc(var(--u) * 9.17));right:calc(var(--u) * -6);bottom:calc(var(--u) * -1.5)}
+  #luna .puesto{width:min(max(560px,calc(var(--u) * 52 - 190px)),100%);translate:0}
+  #luna .retrato{padding:12px}
+  .luna-grande{width:calc(var(--u) * 13.9);height:calc(var(--u) * 13.9);left:calc(var(--u) * -3);top:calc(var(--u) * -8.3)}
+
+  .ancho{max-width:none;padding:calc(var(--u) * 7.2) var(--margen) calc(var(--u) * 7.8);display:grid;column-gap:calc(var(--u) * 5);align-content:start}
+  h2{font-size:max(3.25rem,calc(var(--u) * 4.2))}
+  .que-hago .ancho{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr auto}
+  .que-hago h2{grid-column:1;grid-row:1}
+  .que-hago ul{grid-column:2;grid-row:1/span 3;margin:0}
+  .que-hago li{font-size:max(2rem,calc(var(--u) * 2.64));padding:calc(var(--u) * 1.5) 0}
   .que-hago li:first-child{border-top:0;padding-top:4px}
-  .aclaracion{grid-column:1;grid-row:3;align-self:end;margin:0 0 22px;max-width:22rem}
-  .que-hago .ancho{grid-template-rows:auto 1fr auto}
-  .ribete{height:190px;background-size:320px auto}
-  #luna .ribete{background-size:340px auto}
-  .productos .ancho{grid-template-columns:6fr 6fr;grid-template-rows:auto 1fr}
-  .productos h2{grid-column:2}
-  .foto-pulseras{grid-column:1;grid-row:1/span 2;margin:0}
+  .aclaracion{grid-column:1;grid-row:3;align-self:end;margin:0 0 calc(var(--u) * 1.5);max-width:21em;font-size:max(1.0625rem,calc(var(--u) * 1.2))}
+  .ribete{height:calc(var(--u) * 13.2);background-size:calc(var(--u) * 22) auto}
+  #luna .ribete{background-size:calc(var(--u) * 23.6) auto}
+  /* el texto a la izquierda, como en la portada; la foto a la derecha */
+  .productos .ancho{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+  .productos h2{grid-column:1;grid-row:1}
+  .productos dl{grid-column:1;grid-row:2;margin-top:24px}
+  .foto-pulseras{grid-column:2;grid-row:1/span 2;margin:0;justify-self:end;width:min(100%,calc(var(--u) * 44))}
   .foto-pulseras img{aspect-ratio:955/900}
-  .productos dl{grid-column:2;margin-top:24px}
-  .productos dt{font-size:1.75rem}
+  .productos dt{font-size:max(1.75rem,calc(var(--u) * 2))}
+  .productos dd{font-size:max(1.3125rem,calc(var(--u) * 1.55))}
+  .productos dl div{padding:calc(var(--u) * 1.25) 0}
 }
 
 /* ---------- cambio de mundo ---------- */
