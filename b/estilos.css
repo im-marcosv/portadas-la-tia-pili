@@ -1,0 +1,163 @@
+:root {
+  /* neutros compartidos */
+  --fondo: #f4f5f1;
+  --superficie: #e6ebee;
+  --texto: #162650;
+  --texto-suave: #45537a;
+  --borde: #c3ccd8;
+  --sobre-accion: #ffffff;
+  /* acento de cada mundo */
+  --accion: #b04416;
+  --accion-encima: #93370f;
+
+  --titular: 'Amarante', Georgia, serif;
+  --lectura: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --borde-pagina: 20px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+body[data-mundo='luna'] { --accion: #2c6446; --accion-encima: #214d35; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 62px; }
+body { background: var(--fondo); color: var(--texto); font: 400 17px/1.4 var(--lectura); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+h1, h2 { font-family: var(--titular); font-weight: 400; text-wrap: balance; }
+
+/* cabecera */
+.cabecera { position: sticky; top: 0; z-index: 10; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 10px; background: var(--fondo); }
+.pestanas { display: flex; height: 100%; gap: 4px; }
+[role='tab'] { font-weight: 400; position: relative; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 9px; color: var(--texto-suave); font-family: var(--titular); font-size: 16px; line-height: 1.05; text-align: left; white-space: nowrap; }
+[role='tab'] svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+[role='tab'] small { display: block; margin-top: 2px; font: 400 11.5px/1 var(--lectura); }
+[role='tab'][aria-selected='true'] { color: var(--texto); }
+[role='tab'][aria-selected='true'] svg { fill: var(--accion); }
+[role='tab']:focus-visible { outline-offset: -3px; }
+[role='tab']::after { content: ''; position: absolute; left: 7px; right: 7px; bottom: 2px; height: 5px; background: var(--texto); opacity: 0;
+  -webkit-mask: var(--trazo) center / 100% 100%; mask: var(--trazo) center / 100% 100%; }
+[role='tab'][aria-selected='true']::after { opacity: 1; }
+:root { --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C18 3 40 2.4 62 2.800c20 .3 38-.8 55-1.800l2 2.200-9 1 8 1.2c-20 .6-38 2.6-60 2.700-19 .1-36 .4-52 1.900l3-1.800Z'/%3E%3C/svg%3E"); }
+.boton-menu { width: 46px; height: 46px; display: grid; place-content: center; gap: 6px; }
+.boton-menu span { display: block; width: 24px; height: 4px; background: var(--texto); -webkit-mask: var(--trazo) center / 100% 100%; mask: var(--trazo) center / 100% 100%; }
+.menu { position: absolute; top: 54px; right: 8px; display: grid; min-width: 210px; padding: 6px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 4px; box-shadow: 0 10px 28px rgb(22 38 80 / 0.18); transform-origin: top right; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); }
+@starting-style { .menu { opacity: 0; transform: scale(0.96); } }
+.menu a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; text-decoration: none; font-size: 18px; }
+
+/* portada: en el celular el cielo arriba y el texto sobre claro */
+.cielo { position: relative; }
+.pintura { position: absolute; inset: 0; width: 100%; height: 100%; }
+#pili .cielo { height: 288px; }
+#luna .cielo { height: 284px; }
+.texto { padding: 10px var(--borde-pagina) 8px; }
+h1 { font-size: clamp(31px, 9.3vw, 38px); line-height: 1.08; letter-spacing: -0.01em; }
+.bajada { margin-top: 9px; max-width: 34em; line-height: 1.36; }
+.boton { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 13px; padding: 0 26px; background: var(--accion); color: var(--sobre-accion); font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 9px 12px 10px 13px / 12px 10px 13px 9px; transition: transform 140ms var(--ease-out), background-color 180ms ease; }
+.boton:active { transform: scale(0.97); }
+.aclaracion { margin-top: 8px; font-size: 15px; color: var(--texto-suave); }
+.enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover { background: var(--accion-encima); }
+  .enlace:hover { text-decoration-thickness: 3px; }
+  .menu a:hover { background: var(--superficie); }
+  [role='tab']:hover { color: var(--texto); }
+}
+
+/* foto enmarcada */
+.cuadro { position: relative; padding: 7px; }
+.cuadro .marco { position: absolute; inset: -13px; width: calc(100% + 26px); height: calc(100% + 26px); }
+.cuadro img { position: relative; width: 100%; height: auto; clip-path: polygon(0.4% 0.7%, 34% 0, 71% 0.6%, 99.5% 0.2%, 100% 46%, 99.3% 99.4%, 62% 100%, 27% 99.3%, 0.2% 99.8%, 0.7% 52%); }
+.cuadro-pili { position: absolute; left: 22px; top: 13px; width: 212px; rotate: -1.2deg; }
+.cuadro-luna { position: absolute; left: 50%; top: 58px; width: min(260px, calc(100% - 80px)); translate: -50% 0; rotate: 1deg; }
+
+/* Cruz del Sur */
+.cruz { position: absolute; width: 60px; height: 72px; right: 40px; top: 108px; rotate: 24deg; }
+.cruz i { position: absolute; translate: -50% -50%; width: var(--t); height: var(--t); background: #fdf6e8; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; box-shadow: 0 0 5px rgb(253 246 232 / 0.55); animation: titilar var(--d) ease-in-out infinite alternate; }
+@keyframes titilar { from { opacity: 0.72; } to { opacity: 1; } }
+
+/* Qué hago */
+.que-hago, .productos { padding: 52px var(--borde-pagina) 64px; }
+h2 { font-size: clamp(30px, 8vw, 46px); line-height: 1.1; }
+.que-hago { background: var(--superficie); margin-top: 24px; }
+.que-hago ul { list-style: none; margin-top: 22px; }
+.que-hago li { font-weight: 400; position: relative; padding: 15px 0 19px; font-family: var(--titular); font-size: 21px; line-height: 1.22; text-wrap: balance; }
+.raya { position: absolute; left: 0; bottom: 0; width: 100%; height: 16px; }
+.cierre { margin-top: 28px; max-width: 30em; color: var(--texto-suave); }
+
+/* Los productos */
+.productos ul { list-style: none; }
+.lista { margin-top: 18px; }
+.lista li { display: grid; grid-template-columns: 82px 1fr; column-gap: 16px; align-content: center; min-height: 96px; border-bottom: 1px solid var(--borde); }
+.lista canvas, .recorte { grid-row: 1 / 3; align-self: center; width: 82px; height: 82px; }
+.que { font-weight: 400; font-family: var(--titular); font-size: 20px; line-height: 1.2; align-self: end; }
+.precio { align-self: start; margin-top: 3px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.recorte { overflow: hidden; border-radius: 46% 54% 48% 52% / 55% 47% 53% 45%; }
+.recorte img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.pulseras { display: grid; margin-top: 40px; }
+.pulseras .cuadro { margin: 0 8px 26px; }
+
+@media (min-width: 620px) {
+  :root { --borde-pagina: 40px; }
+  body { font-size: 18px; }
+  [role='tab'] { font-size: 18px; padding: 0 14px; }
+  .cabecera { padding: 0 24px; }
+  .menu { right: 24px; }
+  #pili .cielo { height: 500px; }
+  #luna .cielo { height: 470px; }
+  .cuadro-pili { width: 340px; left: 12%; top: 38px; }
+  .cuadro-luna { width: 500px; top: 110px; }
+  .cruz { width: 96px; height: 116px; right: 14%; top: 190px; }
+  .texto { max-width: 640px; padding-top: 30px; }
+  h1 { font-size: 50px; }
+  .boton { width: max-content; }
+  .que-hago ul { columns: 2; column-gap: 48px; }
+  .que-hago li { break-inside: avoid; }
+  .lista, .con-foto { max-width: 560px; }
+}
+
+/* escritorio: el texto a la izquierda sobre claro y el cielo ocupa el resto */
+@media (min-width: 1000px) {
+  .portada { position: relative; display: grid; grid-template-columns: minmax(440px, 45%) 1fr; height: clamp(600px, calc(100svh - 54px), 860px); }
+  #pili .cielo, #luna .cielo { grid-column: 2; grid-row: 1; height: 100%; }
+  .texto { grid-column: 1; grid-row: 1; align-self: center; max-width: none; padding: 0 24px 24px clamp(40px, 6vw, 112px); }
+  h1 { font-size: clamp(48px, 4.6vw, 70px); line-height: 1.06; }
+  .bajada { margin-top: 20px; font-size: 20px; max-width: 26em; line-height: 1.45; }
+  .boton { margin-top: 28px; min-height: 56px; padding: 0 34px; font-size: 19px; }
+  .aclaracion { margin-top: 12px; font-size: 16px; }
+  .enlace { margin-top: 10px; }
+  .cuadro-pili { left: 27%; top: 50%; translate: 0 -50%; width: min(400px, 52%, calc((100svh - 170px) * 0.78)); }
+  .cuadro-luna { left: 54%; top: 44%; width: min(580px, 76%); translate: -50% -50%; }
+  .cruz { width: 104px; height: 128px; right: 3%; top: 7%; }
+  .cuadro { padding: 10px; }
+
+  .que-hago { margin-top: 0; display: grid; grid-template-columns: 1fr 2fr; column-gap: 56px; align-items: start; padding: 112px clamp(40px, 6vw, 112px) 104px; }
+  .que-hago ul { grid-column: 2; grid-row: 1 / 3; margin-top: -8px; }
+  .que-hago li { font-size: 27px; padding: 24px 0 28px; }
+  .cierre { grid-column: 1; grid-row: 2; align-self: end; margin-bottom: 20px; max-width: 22em; }
+
+  .productos { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(48px, 7vw, 128px); align-items: start; padding: 104px clamp(40px, 6vw, 112px); }
+  .productos h2 { grid-column: 1 / -1; }
+  .lista, .con-foto { max-width: none; }
+  .lista { grid-column: 2; grid-row: 2; margin-top: 30px; }
+  .con-foto { grid-column: 1; grid-row: 2; margin-top: 30px; }
+  .pulseras { margin-top: 36px; grid-template-columns: 1fr auto; align-items: baseline; }
+  .pulseras .cuadro { grid-column: 1 / -1; margin: 0 8px 28px; }
+  .pulseras .cuadro img { aspect-ratio: 955 / 820; object-fit: cover; }
+  .lista li { min-height: 132px; grid-template-columns: 110px 1fr; column-gap: 26px; }
+  .lista canvas { width: 110px; height: 110px; }
+  .lista .que { font-size: 26px; }
+}
+
+/* cambio de mundo */
+::view-transition-old(root) { animation: 120ms ease both desvanecer; }
+::view-transition-new(root) { animation: 200ms 50ms var(--ease-out) both aparecer; }
+@keyframes desvanecer { to { opacity: 0; } }
+@keyframes aparecer { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cruz i { animation: none; }
+  .boton, .menu { transition: none; }
+  .boton:active { transform: none; }
+}
