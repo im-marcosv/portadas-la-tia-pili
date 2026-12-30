@@ -453,7 +453,6 @@ details .dentro>*+*{margin-top:.7em}
 .pie .boton.borde{color:inherit}
 .pie ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 20px}
 .pie li button{min-height:44px;min-width:44px;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.arrepentimiento p{margin-top:10px;max-width:28em}
 .pie .legal{max-width:40em;font-size:.9375em}
 
 /* ---------- boton fijo y aviso ---------- */
@@ -616,10 +615,10 @@ details .dentro>*+*{margin-top:.7em}
   .antes{grid-column:1;grid-row:2}
   .despues{grid-column:2;grid-row:3;padding-top:12px}
 
-  .pie .ancho{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:40px 3vw;padding-block:72px}
+  .pie .ancho{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px 3vw;padding-block:72px}
   .pie .ancho>*+*{margin:0}
   .pie ul{flex-direction:column}
-  .pie .legal{grid-column:span 2}
+  .pie .legal:last-child{grid-column:span 2}
   .fijo{display:none}
   .aviso{bottom:32px}
 }
